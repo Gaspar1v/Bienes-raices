@@ -40,6 +40,7 @@ Las conexiones se toman de un pool HikariCP (`PoolConexiones`) en lugar de abrir
 | `/captacion` | `CaptacionPublicaServlet` | Público (propietarios) |
 | `/app/captacion` | `CaptacionServlet` | Agente, asistente y administrador |
 | `/app/usuarios` | `UsuarioServlet` | Gerente (consulta) y administrador |
+| `/salud` | `SaludServlet` | Público (monitoreo; no expone datos del negocio) |
 
 Las rutas `/app/*` se habilitan desde `Permisos`: cada `ModuloSistema` indica su ruta, los roles autorizados y si está activo. Un módulo inactivo aparece en el dashboard como **Próximamente** y su ruta queda denegada.
 
