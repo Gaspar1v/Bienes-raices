@@ -16,6 +16,7 @@ import pe.bienesraices.servicio.OperacionService;
 import pe.bienesraices.servicio.PedidoService;
 import pe.bienesraices.servicio.ReporteExcelService;
 import pe.bienesraices.servicio.ReportePdfService;
+import pe.bienesraices.servicio.SaludService;
 import pe.bienesraices.servicio.UsuarioService;
 
 public final class Servicios {
@@ -29,6 +30,7 @@ public final class Servicios {
     private final CaptacionService captacion;
     private final ReportePdfService reportesPdf;
     private final UsuarioService usuarios;
+    private final SaludService salud;
 
     public Servicios(FabricaConexion conexiones) {
         this.auth = new AuthService(new UsuarioDAOImpl(conexiones), Clock.systemDefaultZone());
@@ -39,6 +41,7 @@ public final class Servicios {
         this.captacion = new CaptacionService(new SolicitudCaptacionDAOImpl(conexiones));
         this.reportesPdf = new ReportePdfService();
         this.usuarios = new UsuarioService(new UsuarioDAOImpl(conexiones));
+        this.salud = new SaludService(conexiones);
     }
 
     public void registrarEn(ServletContext contexto) {
@@ -57,4 +60,5 @@ public final class Servicios {
     public CaptacionService captacion() { return captacion; }
     public ReportePdfService reportesPdf() { return reportesPdf; }
     public UsuarioService usuarios() { return usuarios; }
+    public SaludService salud() { return salud; }
 }
