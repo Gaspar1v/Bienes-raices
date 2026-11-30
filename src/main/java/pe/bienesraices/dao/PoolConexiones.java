@@ -13,6 +13,7 @@ public final class PoolConexiones implements FabricaConexion, AutoCloseable {
         HikariConfig cfg = new HikariConfig();
         cfg.setPoolName("bienes-raices");
         cfg.setJdbcUrl(url);
+        cfg.setDriverClassName(driverDe(url));
         cfg.setUsername(usuario);
         cfg.setPassword(clave);
         cfg.setMaximumPoolSize(maximo);
@@ -42,6 +43,16 @@ public final class PoolConexiones implements FabricaConexion, AutoCloseable {
 
     public int maximo() {
         return fuente.getMaximumPoolSize();
+    }
+
+    static String driverDe(String url) {
+        if (url.startsWith("jdbc:mysql:")) {
+            return "com.mysql.cj.jdbc.Driver";
+        }
+        if (url.startsWith("jdbc:h2:")) {
+            return "org.h2.Driver";
+        }
+        throw new IllegalArgumentException("Base de datos no soportada: " + url);
     }
 
     @Override

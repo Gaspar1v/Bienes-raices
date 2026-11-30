@@ -6,7 +6,7 @@
 
     <groupId>pe.bienesraices</groupId>
     <artifactId>inmobiliaria-bienes-raices</artifactId>
-    <version>0.9.0</version>
+    <version>1.0.0</version>
     <packaging>war</packaging>
 
     <name>Portal Web Inmobiliaria Bienes Raices S.A.C.</name>
@@ -132,6 +132,18 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
                 <version>3.4.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.11.2</version>
+                <configuration>
+                    <doctitle>Portal Inmobiliaria Bienes Raices S.A.C. - API</doctitle>
+                    <windowtitle>Bienes Raices - Javadoc</windowtitle>
+                    <locale>es</locale>
+                    <doclint>none</doclint>
+                    <show>package</show>
+                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.jacoco</groupId>

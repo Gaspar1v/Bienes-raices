@@ -27,6 +27,10 @@
             <directory>src/main/resources/db</directory>
             <outputDirectory>sql</outputDirectory>
         </fileSet>
+        <fileSet>
+            <directory>scripts</directory>
+            <outputDirectory>scripts</outputDirectory>
+        </fileSet>
 
         <fileSet>
             <directory>.</directory>
@@ -36,6 +40,7 @@
                 <include>src/**</include>
                 <include>sql/**</include>
                 <include>docs/**</include>
+                <include>scripts/**</include>
                 <include>README.md</include>
                 <include>.gitignore</include>
             </includes>

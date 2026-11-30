@@ -1,6 +1,7 @@
 package pe.bienesraices.dao;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.sql.Connection;
@@ -42,5 +43,12 @@ class PoolConexionesTest {
             assertEquals(3, pool.maximo());
             assertTrue(pool.total() <= 3);
         }
+    }
+
+    @Test
+    void eligeElDriverSegunLaUrlParaQueFuncioneEnTomcat() {
+        assertEquals("com.mysql.cj.jdbc.Driver", PoolConexiones.driverDe("jdbc:mysql://localhost:3306/bienes_raices"));
+        assertEquals("org.h2.Driver", PoolConexiones.driverDe("jdbc:h2:mem:prueba"));
+        assertThrows(IllegalArgumentException.class, () -> PoolConexiones.driverDe("jdbc:oracle:thin:@localhost"));
     }
 }
