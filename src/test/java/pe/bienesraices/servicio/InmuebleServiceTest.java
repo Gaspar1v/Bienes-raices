@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -30,6 +31,16 @@ class InmuebleServiceTest {
     @BeforeEach
     void preparar() throws Exception {
         servicio = new InmuebleService(new InmuebleDAOImpl(BaseDatosPrueba.nueva()));
+    }
+
+    @Test
+    void cuentaLosInmueblesDeCadaEstadoParaElGraficoDelPanel() {
+        Map<EstadoInmueble, Long> conteo = servicio.contarPorEstado();
+        assertEquals(EstadoInmueble.values().length, conteo.size());
+        long total = conteo.values().stream().mapToLong(Long::longValue).sum();
+        long disponibles = conteo.get(EstadoInmueble.NUEVO_INGRESO) + conteo.get(EstadoInmueble.EN_RESERVA);
+        assertEquals(8, total);
+        assertEquals(6, disponibles);
     }
 
     private static Inmueble terreno() {

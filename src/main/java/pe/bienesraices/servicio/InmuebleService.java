@@ -2,7 +2,9 @@ package pe.bienesraices.servicio;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
@@ -97,6 +99,19 @@ public class InmuebleService {
             LOG.debug("Búsqueda de inmuebles en {} ms ({} resultados)", ms, resultado.size());
         }
         return resultado;
+    }
+
+    public Map<EstadoInmueble, Long> contarPorEstado() {
+        CriterioBusqueda todos = new CriterioBusqueda();
+        todos.setSoloDisponibles(false);
+        Map<EstadoInmueble, Long> conteo = new EnumMap<>(EstadoInmueble.class);
+        for (EstadoInmueble e : EstadoInmueble.values()) {
+            conteo.put(e, 0L);
+        }
+        for (Inmueble in : buscar(todos)) {
+            conteo.merge(in.getEstado(), 1L, Long::sum);
+        }
+        return conteo;
     }
 
     public Optional<Inmueble> buscarPorId(int id) {
