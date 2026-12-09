@@ -63,6 +63,14 @@ En Windows: `icacls respaldo.cnf /inheritance:r /grant:r %USERNAME%:F`. En Linux
 4. Comprobar `/salud` y las pruebas de sistema. Si falla, volver al WAR anterior.
 5. Etiquetar la versión (`git tag v1.1.0`).
 
+## Arranque automático después de un reinicio
+
+Si el servidor se reinicia y Tomcat o MySQL no arrancan solos, las tareas siguen ejecutándose pero fallan: el respaldo termina con `ERROR mysqldump termino con codigo 2` y el monitoreo registra `ALERTA sin respuesta`. Para evitarlo:
+
+1. Instalar MySQL como servicio de Windows con inicio automático (el instalador lo hace por defecto) o `systemctl enable mysql` en Linux.
+2. Instalar Tomcat como servicio: `bin\service.bat install Tomcat10` y `sc config Tomcat10 start= auto` (como administrador) o `systemctl enable tomcat` en Linux.
+3. Después de cualquier reinicio, revisar `monitoreo.log`: la primera verificación debe ser `OK`.
+
 ## Otras tareas
 
 | Tarea | Frecuencia | Responsable |
