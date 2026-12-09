@@ -2,6 +2,7 @@ package pe.bienesraices.dao;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.Optional;
 
 import org.apache.commons.lang3.math.NumberUtils;
 
@@ -27,6 +28,11 @@ public final class Conexion implements FabricaConexion {
     @Override
     public Connection obtener() throws SQLException {
         return pool.obtener();
+    }
+
+    @Override
+    public Optional<UsoPool> uso() {
+        return pool.uso();
     }
 
     public String getUrl() {

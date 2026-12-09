@@ -14,25 +14,37 @@ import com.google.common.base.Preconditions;
 import com.google.common.base.Stopwatch;
 
 import pe.bienesraices.dao.FabricaConexion;
+import pe.bienesraices.dao.UsoPool;
 
 public class SaludService {
     static final long LIMITE_BASE_DATOS_MS = 1_000;
+    static final int LIMITE_USO_POOL = 80;
     private static final long MEGABYTE = 1024L * 1024L;
     private static final Logger LOG = LoggerFactory.getLogger(SaludService.class);
 
     public record Estado(boolean baseDatosDisponible, long milisegundosBaseDatos, long memoriaUsadaMb,
-                         long memoriaMaximaMb, long minutosActivo) {
+                         long memoriaMaximaMb, long minutosActivo, UsoPool pool) {
 
         public boolean isSaludable() {
             return baseDatosDisponible && milisegundosBaseDatos <= LIMITE_BASE_DATOS_MS;
         }
 
+        public int porcentajeMemoria() {
+            return memoriaMaximaMb == 0 ? 0 : (int) (memoriaUsadaMb * 100 / memoriaMaximaMb);
+        }
+
         public String aJson() {
-            return String.format(Locale.ROOT,
+            String json = String.format(Locale.ROOT,
                     "{\"estado\":\"%s\",\"baseDatos\":\"%s\",\"msBaseDatos\":%d,\"memoriaUsadaMb\":%d,"
                     + "\"memoriaMaximaMb\":%d,\"minutosActivo\":%d}",
                     isSaludable() ? "UP" : "DOWN", baseDatosDisponible ? "UP" : "DOWN", milisegundosBaseDatos,
                     memoriaUsadaMb, memoriaMaximaMb, minutosActivo);
+            if (pool == null) {
+                return json;
+            }
+            return json.substring(0, json.length() - 1) + String.format(Locale.ROOT,
+                    ",\"pool\":{\"activas\":%d,\"inactivas\":%d,\"esperando\":%d,\"maximo\":%d}}",
+                    pool.activas(), pool.inactivas(), pool.esperando(), pool.maximo());
         }
     }
 
@@ -61,6 +73,14 @@ public class SaludService {
         long usada = (jvm.totalMemory() - jvm.freeMemory()) / MEGABYTE;
         long maxima = jvm.maxMemory() / MEGABYTE;
         long minutos = ManagementFactory.getRuntimeMXBean().getUptime() / 60_000;
-        return new Estado(disponible, ms, usada, maxima, minutos);
+        UsoPool pool = conexiones.uso().orElse(null);
+        if (pool != null && (pool.esperando() > 0 || pool.porcentaje() >= LIMITE_USO_POOL)) {
+            LOG.warn("Pool de conexiones al {} % ({} activas, {} en espera)", pool.porcentaje(), pool.activas(),
+                    pool.esperando());
+        }
+        Estado estado = new Estado(disponible, ms, usada, maxima, minutos, pool);
+        LOG.debug("Salud: estado={} msBaseDatos={} memoria={}% pool={}%", estado.isSaludable() ? "UP" : "DOWN", ms,
+                estado.porcentajeMemoria(), pool == null ? 0 : pool.porcentaje());
+        return estado;
     }
 }

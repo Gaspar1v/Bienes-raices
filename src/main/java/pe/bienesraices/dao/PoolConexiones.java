@@ -2,6 +2,7 @@ package pe.bienesraices.dao;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.Optional;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
@@ -43,6 +44,15 @@ public final class PoolConexiones implements FabricaConexion, AutoCloseable {
 
     public int maximo() {
         return fuente.getMaximumPoolSize();
+    }
+
+    public int esperando() {
+        return fuente.getHikariPoolMXBean().getThreadsAwaitingConnection();
+    }
+
+    @Override
+    public Optional<UsoPool> uso() {
+        return Optional.of(new UsoPool(activas(), inactivas(), esperando(), maximo()));
     }
 
     static String driverDe(String url) {
