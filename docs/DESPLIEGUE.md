@@ -37,7 +37,7 @@ Cambie las claves de ejemplo de `br_app` y `br_respaldo` antes de usar los scrip
 mvn clean package
 ```
 
-Genera `target/inmobiliaria.war` y `target/inmobiliaria-1.1.0-entrega.zip`. Si alguna prueba falla, Maven no genera el WAR.
+Genera `target/inmobiliaria.war` y `target/inmobiliaria-1.2.0-entrega.zip`. Si alguna prueba falla, Maven no genera el WAR.
 
 ## 4. Desplegar
 
@@ -51,7 +51,8 @@ Abra `http://servidor:8080/inmobiliaria` y compruebe `http://servidor:8080/inmob
 
 Las pruebas de seguridad detectaron que el servidor informa su nombre y versión en la cabecera `Server` (por ejemplo, `Jetty(12.0.16)`). Para ocultarla:
 
-- **Tomcat 10.1:** en `conf/server.xml`, agregue `server=" "` al elemento `<Connector>` y desactive las páginas de error con versión con `<Valve className="org.apache.catalina.valves.ErrorReportValve" showReport="false" showServerInfo="false"/>`.
+- **Tomcat 10.1:** no defina el atributo `server` en el `<Connector>` (así Tomcat no envía la cabecera `Server`) y desactive las páginas de error con versión con `<Valve className="org.apache.catalina.valves.ErrorReportValve" showReport="false" showServerInfo="false"/>`.
+- **Tomcat 10.1 (aplicaciones por defecto):** elimine `webapps/ROOT`, `docs`, `examples`, `manager` y `host-manager`, y agregue `<Valve className="org.apache.catalina.valves.rewrite.RewriteValve"/>` en el `<Host>` con `conf/Catalina/localhost/rewrite.config`: `RewriteRule ^/(?!inmobiliaria(/|$)).* /inmobiliaria/ [R=302,L]`. Así toda ruta fuera del portal se redirige a él y recibe sus cabeceras de seguridad (observación de OWASP ZAP).
 - **Jetty 12:** inicie con `jetty.httpConfig.sendServerVersion=false`.
 - **GlassFish 7:** `asadmin set configs.config.server-config.network-config.protocols.protocol.http-listener-1.http.server-header=false`.
 
