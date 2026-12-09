@@ -40,6 +40,13 @@ class PermisosTest {
     }
 
     @Test
+    void soloElAdministradorEntraAlMonitoreo() {
+        for (Rol rol : Rol.values()) {
+            assertEquals(rol == Rol.ADMINISTRADOR, Permisos.puedeAcceder(rol, "/monitoring"), rol.name());
+        }
+    }
+
+    @Test
     void laListaDeModulosNoSePuedeModificar() {
         assertThrows(UnsupportedOperationException.class, () -> Permisos.modulos().clear());
     }

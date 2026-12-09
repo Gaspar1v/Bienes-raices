@@ -4,11 +4,16 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Optional;
 
+import javax.sql.DataSource;
+
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 
+import net.bull.javamelody.JdbcWrapper;
+
 public final class PoolConexiones implements FabricaConexion, AutoCloseable {
     private final HikariDataSource fuente;
+    private final DataSource monitoreada;
 
     public PoolConexiones(String url, String usuario, String clave, int maximo) {
         HikariConfig cfg = new HikariConfig();
@@ -23,11 +28,12 @@ public final class PoolConexiones implements FabricaConexion, AutoCloseable {
         cfg.setIdleTimeout(300_000);
         cfg.setMaxLifetime(1_800_000);
         this.fuente = new HikariDataSource(cfg);
+        this.monitoreada = JdbcWrapper.SINGLETON.createDataSourceProxy("bienes-raices", fuente);
     }
 
     @Override
     public Connection obtener() throws SQLException {
-        return fuente.getConnection();
+        return monitoreada.getConnection();
     }
 
     public int activas() {

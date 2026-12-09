@@ -20,6 +20,7 @@
         <poi.version>5.4.1</poi.version>
         <pdfbox.version>3.0.5</pdfbox.version>
         <hikaricp.version>6.3.0</hikaricp.version>
+        <javamelody.version>2.9.0</javamelody.version>
         <commons-lang3.version>3.18.0</commons-lang3.version>
         <commons-validator.version>1.10.0</commons-validator.version>
         <commons-codec.version>1.18.0</commons-codec.version>
@@ -76,6 +77,11 @@
             <groupId>org.apache.pdfbox</groupId>
             <artifactId>pdfbox</artifactId>
             <version>${pdfbox.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>net.bull.javamelody</groupId>
+            <artifactId>javamelody-core</artifactId>
+            <version>${javamelody.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>

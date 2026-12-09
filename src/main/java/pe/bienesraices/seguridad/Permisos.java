@@ -46,6 +46,7 @@ public final class Permisos {
     private static ImmutableSetMultimap<String, Rol> construirRutas() {
         ImmutableSetMultimap.Builder<String, Rol> rutas = ImmutableSetMultimap.builder();
         rutas.putAll("/app/panel", AGENTE, GERENTE, ASISTENTE, ADMINISTRADOR);
+        rutas.put("/monitoring", ADMINISTRADOR);
         for (ModuloSistema m : MODULOS) {
             if (m.activo()) {
                 rutas.putAll(m.ruta(), m.roles());
