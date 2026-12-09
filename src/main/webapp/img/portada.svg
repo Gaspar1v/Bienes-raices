@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Arequipa con el volcán Misti">
+  <rect width="1200" height="300" fill="#16504b"/>
+  <circle cx="1110" cy="64" r="26" fill="#f2c46b" opacity=".9"/>
+  <path d="M700 300 L940 140 L1180 300Z" fill="#2b6a63"/>
+  <path d="M904 164 L940 140 L976 164 L957 159 L942 170 L926 158Z" fill="#e8f3f0"/>
+  <path d="M560 300 L720 200 L860 300Z" fill="#245d57"/>
+  <path d="M0 300 V250 H60 V232 H110 V256 H150 V226 H200 V250 H240 V222 H300 V258 H340 V240 H400 V262 H450 V230 H500 V254 H540 V236 H600 V258 H640 V222 H700 V252 H740 V242 H800 V260 H850 V232 H900 V256 H940 V238 H1000 V258 H1040 V228 H1100 V252 H1150 V240 H1200 V300Z" fill="#0f3b37"/>
+  <g fill="#f2c46b" opacity=".75">
+    <rect x="160" y="236" width="8" height="8"/><rect x="176" y="236" width="8" height="8"/><rect x="258" y="232" width="8" height="8"/><rect x="274" y="244" width="8" height="8"/>
+    <rect x="462" y="240" width="8" height="8"/><rect x="478" y="252" width="8" height="8"/><rect x="652" y="232" width="8" height="8"/><rect x="668" y="244" width="8" height="8"/>
+    <rect x="862" y="240" width="8" height="8"/><rect x="878" y="252" width="8" height="8"/><rect x="1052" y="238" width="8" height="8"/><rect x="1068" y="250" width="8" height="8"/>
+  </g>
+</svg>

@@ -1,6 +1,23 @@
 </main>
-<footer class="pie">
-    Inmobiliaria Bienes Raíces S.A.C. · Arequipa, Perú · Curso Integrador I 2026
+<footer class="pie pie-completo">
+    <div class="pie-columnas">
+        <div>
+            <strong><i class="bi bi-buildings" aria-hidden="true"></i> Bienes Raíces S.A.C.</strong>
+            <p>Venta, alquiler y captación de casas, departamentos, locales, oficinas y terrenos en Arequipa.</p>
+        </div>
+        <div>
+            <strong>Portal</strong>
+            <a href="${pageContext.request.contextPath}/inicio">Buscar inmuebles</a>
+            <a href="${pageContext.request.contextPath}/pedido">Registrar pedido</a>
+            <a href="${pageContext.request.contextPath}/captacion">Ofrecer mi inmueble</a>
+        </div>
+        <div>
+            <strong>Personal</strong>
+            <a href="${pageContext.request.contextPath}/login">Ingreso personal</a>
+            <p>Arequipa, Perú</p>
+        </div>
+    </div>
+    <p class="pie-final">Inmobiliaria Bienes Raíces S.A.C. · Curso Integrador I 2026</p>
 </footer>
 </body>
 </html>

@@ -84,6 +84,7 @@ Las rutas `/app/*` se habilitan desde `Permisos`: cada `ModuloSistema` indica su
 
 - **Bootstrap Icons 1.13** (WebJar `org.webjars.npm:bootstrap-icons`): iconos del menú, las pestañas y los títulos.
 - **Chart.js 4.6** (WebJar `org.webjars.npm:chart.js`): gráfico de inmuebles por estado en el panel (`js/panel.js`), con los datos de `InmuebleService.contarPorEstado()`.
+- **Ilustraciones propias en SVG** (`img/tipos/*.svg` y `img/portada.svg`): una por tipo de propiedad, usadas en las tarjetas del portal y en la ficha del inmueble; no se cargan fotos de usuarios.
 - Ambas librerías se sirven desde la propia aplicación (`/webjars/...`), por lo que la política CSP `default-src 'self'` sigue sin permitir otros orígenes.
 
 ## Seguridad

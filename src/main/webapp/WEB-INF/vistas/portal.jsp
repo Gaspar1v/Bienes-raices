@@ -1,5 +1,5 @@
 <%@ include file="comun/cabecera.jspf" %>
-<section class="portada">
+<section class="portada destacada">
     <h1>Encuentra tu próximo hogar en Arequipa</h1>
     <p>Casas, departamentos, locales, oficinas y terrenos en venta y alquiler.</p>
     <p><a class="boton-borde" href="${pageContext.request.contextPath}/captacion">¿Quieres vender o alquilar tu inmueble? Ofrécelo aquí</a></p>
@@ -50,14 +50,16 @@
         <div class="cartera">
             <c:forEach var="i" items="${inmuebles}">
                 <article class="tarjeta inmueble">
+                    <img class="foto-tipo" src="${pageContext.request.contextPath}/img/tipos/${i.tipo}.svg" alt="" loading="lazy">
                     <span class="etiqueta ${i.operacionOfrecida == 'VENTA' ? 'venta' : 'alquiler'}"><c:out value="${i.operacionOfrecida.etiqueta}"/></span>
                     <h3><c:out value="${i.tipo.etiqueta}"/> en <c:out value="${i.distrito}"/></h3>
                     <p class="precio">S/ <fmt:formatNumber value="${i.precio}" minFractionDigits="2" maxFractionDigits="2"/>
                         <c:if test="${i.operacionOfrecida == 'ALQUILER'}"><small>/ mes</small></c:if></p>
-                    <p><c:out value="${i.metraje}"/> m²
+                    <p><i class="bi bi-rulers" aria-hidden="true"></i> <c:out value="${i.metraje}"/> m²
                         <c:if test="${i.habitaciones > 0}"> · <c:out value="${i.habitaciones}"/> hab.</c:if>
                         <c:if test="${i.cochera}"> · cochera</c:if></p>
                     <p class="tenue"><c:out value="${i.referencias}"/></p>
+                    <a class="boton-borde pequeno" href="${pageContext.request.contextPath}/pedido?operacion=${i.operacionOfrecida}&amp;tipo=${i.tipo}&amp;distrito=<c:out value='${i.distrito}'/>">Me interesa</a>
                 </article>
             </c:forEach>
         </div>

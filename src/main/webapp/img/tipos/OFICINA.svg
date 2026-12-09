@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Oficina">
+  <rect width="320" height="180" fill="#ecebf6"/>
+  <circle cx="270" cy="38" r="16" fill="#f2c46b"/>
+  <rect x="30" y="100" width="60" height="80" fill="#d3cfe6"/>
+  <rect x="112" y="18" width="96" height="162" fill="#9a6bc2"/>
+  <g stroke="#d9c9ec" stroke-width="2">
+    <line x1="112" y1="40" x2="208" y2="40"/><line x1="112" y1="62" x2="208" y2="62"/><line x1="112" y1="84" x2="208" y2="84"/>
+    <line x1="112" y1="106" x2="208" y2="106"/><line x1="112" y1="128" x2="208" y2="128"/><line x1="112" y1="150" x2="208" y2="150"/>
+    <line x1="144" y1="18" x2="144" y2="150"/><line x1="176" y1="18" x2="176" y2="150"/>
+  </g>
+  <rect x="146" y="156" width="28" height="24" fill="#5d3f7d"/>
+  <rect x="226" y="70" width="64" height="110" fill="#b7a6d6"/>
+  <g fill="#ece4f7">
+    <rect x="236" y="82" width="16" height="12"/><rect x="264" y="82" width="16" height="12"/><rect x="236" y="104" width="16" height="12"/><rect x="264" y="104" width="16" height="12"/>
+    <rect x="236" y="126" width="16" height="12"/><rect x="264" y="126" width="16" height="12"/>
+    <rect x="42" y="112" width="14" height="10"/><rect x="64" y="112" width="14" height="10"/><rect x="42" y="132" width="14" height="10"/><rect x="64" y="132" width="14" height="10"/>
+  </g>
+  <rect x="0" y="172" width="320" height="8" fill="#b9b3d1"/>
+</svg>

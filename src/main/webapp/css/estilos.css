@@ -190,3 +190,21 @@ textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--borde); bor
 .barra nav .bi, .marca .bi, h2 .bi, .pestana .bi { color: var(--primario); }
 .grafico { margin-bottom: 1.5rem; }
 .grafico-lienzo { position: relative; height: 260px; }
+.portada.destacada { margin: 8px 0 22px; padding: 56px 40px 72px; border-radius: 16px; color: #fff; background: #16504b url("../img/portada.svg") center bottom / cover no-repeat; }
+.portada.destacada h1 { font-size: 2.3rem; margin: 0 0 8px; color: #fff; }
+.portada.destacada p { color: #d6ede8; font-size: 1.05rem; }
+.portada.destacada .boton-borde { background: #fff; color: var(--primario); border-color: #fff; }
+.inmueble { position: relative; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
+.inmueble:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(20, 60, 55, .14); }
+.foto-tipo { display: block; width: calc(100% + 40px); height: 150px; margin: -20px -20px 12px; object-fit: cover; }
+.inmueble .etiqueta { position: absolute; top: 12px; left: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); }
+.boton-borde.pequeno { padding: 5px 12px; font-size: .85rem; margin-top: 6px; }
+.foto-ficha { display: block; width: 100%; max-height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 14px; }
+.pie-completo { text-align: left; background: #0f3b37; color: #cfe6e1; border-top: none; padding: 32px 24px 16px; }
+.pie-columnas { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+.pie-columnas strong { display: block; color: #fff; margin-bottom: 8px; }
+.pie-columnas a { display: block; color: #cfe6e1; text-decoration: none; margin-bottom: 4px; }
+.pie-columnas a:hover { color: #fff; }
+.pie-columnas p { margin: 0 0 4px; }
+.pie-final { max-width: 1120px; margin: 18px auto 0; padding-top: 12px; border-top: 1px solid #2b5c56; font-size: .85rem; text-align: center; }
+@media (max-width: 640px) { .pie-columnas { grid-template-columns: 1fr; } .portada.destacada { padding: 32px 20px 44px; } }

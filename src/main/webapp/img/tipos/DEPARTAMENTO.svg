@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-label="Departamento">
+  <rect width="320" height="180" fill="#e3ecf7"/>
+  <circle cx="58" cy="40" r="18" fill="#f2c46b"/>
+  <rect x="40" y="92" width="52" height="88" fill="#c7d6ea"/>
+  <rect x="236" y="80" width="56" height="100" fill="#c7d6ea"/>
+  <rect x="104" y="28" width="112" height="152" fill="#5b7fbf"/>
+  <rect x="104" y="28" width="112" height="10" fill="#45679f"/>
+  <g fill="#e9f3ff">
+    <rect x="118" y="48" width="20" height="16"/><rect x="150" y="48" width="20" height="16"/><rect x="182" y="48" width="20" height="16"/>
+    <rect x="118" y="76" width="20" height="16"/><rect x="150" y="76" width="20" height="16"/><rect x="182" y="76" width="20" height="16"/>
+    <rect x="118" y="104" width="20" height="16"/><rect x="150" y="104" width="20" height="16"/><rect x="182" y="104" width="20" height="16"/>
+    <rect x="118" y="132" width="20" height="16"/><rect x="182" y="132" width="20" height="16"/>
+  </g>
+  <rect x="148" y="150" width="24" height="30" fill="#2b3f63"/>
+  <g fill="#a9bcd6">
+    <rect x="50" y="104" width="12" height="10"/><rect x="70" y="104" width="12" height="10"/><rect x="50" y="124" width="12" height="10"/><rect x="70" y="124" width="12" height="10"/>
+    <rect x="248" y="94" width="12" height="10"/><rect x="268" y="94" width="12" height="10"/><rect x="248" y="114" width="12" height="10"/><rect x="268" y="114" width="12" height="10"/>
+  </g>
+  <rect x="0" y="172" width="320" height="8" fill="#9fb3cc"/>
+</svg>

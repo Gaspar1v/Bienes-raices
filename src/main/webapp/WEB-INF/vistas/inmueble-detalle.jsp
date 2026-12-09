@@ -10,6 +10,7 @@
 <div class="dos-columnas">
     <section class="tarjeta">
         <h2>Ficha completa</h2>
+        <img class="foto-ficha" src="${pageContext.request.contextPath}/img/tipos/${i.tipo}.svg" alt="Ilustración del tipo de inmueble">
         <dl class="ficha">
             <dt>Estado</dt><dd><span class="estado ${i.estado}"><c:out value="${i.estado.etiqueta}"/></span></dd>
             <dt>Se ofrece en</dt><dd><c:out value="${i.operacionOfrecida.etiqueta}"/></dd>
