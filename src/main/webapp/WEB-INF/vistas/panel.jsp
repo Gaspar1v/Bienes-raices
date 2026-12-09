@@ -12,7 +12,7 @@
         <c:forEach var="m" items="${modulos}">
             <c:choose>
                 <c:when test="${m.activo and m.permitidoPara(u.rol)}">
-                    <a class="pestana" role="tab" aria-selected="false" href="${pageContext.request.contextPath}${m.ruta}"><c:out value="${m.nombre}"/></a>
+                    <a class="pestana" role="tab" aria-selected="false" href="${pageContext.request.contextPath}${m.ruta}"><i class="bi bi-${m.icono}" aria-hidden="true"></i> <c:out value="${m.nombre}"/></a>
                 </c:when>
                 <c:when test="${m.activo}">
                     <button type="button" class="pestana" role="tab" aria-disabled="true" disabled title="Tu rol no tiene acceso a este módulo">
@@ -34,6 +34,14 @@
         <div class="tarjeta indicador"><span>${modulosConAcceso}</span>módulos a los que tienes acceso</div>
         <div class="tarjeta indicador"><span>${totalCartera}</span>inmuebles en cartera (${totalDisponibles} disponibles)</div>
     </div>
+
+    <section class="tarjeta grafico">
+        <h2><i class="bi bi-pie-chart" aria-hidden="true"></i> Inmuebles por estado</h2>
+        <div class="grafico-lienzo">
+            <canvas id="graficoEstados" role="img" aria-label="Gráfico de inmuebles por estado"
+                    data-etiquetas="<c:out value='${graficoEtiquetas}'/>" data-valores="<c:out value='${graficoValores}'/>"></canvas>
+        </div>
+    </section>
 
     <div class="dos-columnas">
         <section class="tarjeta">
@@ -82,4 +90,6 @@
         </table>
     </section>
 </section>
+<script src="${pageContext.request.contextPath}/webjars/chart.js/4.6.1/dist/chart.umd.min.js"></script>
+<script src="${pageContext.request.contextPath}/js/panel.js"></script>
 <%@ include file="comun/pie.jspf" %>

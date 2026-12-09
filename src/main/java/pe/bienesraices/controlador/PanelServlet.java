@@ -2,12 +2,15 @@ package pe.bienesraices.controlador;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import pe.bienesraices.modelo.CriterioBusqueda;
+import pe.bienesraices.modelo.EstadoInmueble;
 import pe.bienesraices.modelo.ModuloSistema;
 import pe.bienesraices.modelo.UsuarioSesion;
 import pe.bienesraices.seguridad.Permisos;
@@ -30,6 +33,11 @@ public class PanelServlet extends BaseServlet {
         todos.setSoloDisponibles(false);
         req.setAttribute("totalCartera", servicios().inmuebles().buscar(todos).size());
         req.setAttribute("totalDisponibles", servicios().inmuebles().buscar(new CriterioBusqueda()).size());
+        Map<EstadoInmueble, Long> porEstado = servicios().inmuebles().contarPorEstado();
+        req.setAttribute("graficoEtiquetas", porEstado.keySet().stream().map(EstadoInmueble::getEtiqueta)
+                .collect(Collectors.joining("|")));
+        req.setAttribute("graficoValores", porEstado.values().stream().map(String::valueOf)
+                .collect(Collectors.joining("|")));
         vista("panel", req, res);
     }
 }

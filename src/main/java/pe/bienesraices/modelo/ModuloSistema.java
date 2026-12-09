@@ -15,4 +15,16 @@ public record ModuloSistema(String clave, String nombre, String descripcion, Str
     public String getRequisitos() { return requisitos; }
     public String getRuta() { return ruta; }
     public boolean isActivo() { return activo; }
+
+    public String getIcono() {
+        return switch (clave) {
+            case "inmuebles" -> "house-door";
+            case "busqueda" -> "search";
+            case "captacion" -> "clipboard-check";
+            case "operaciones" -> "cash-coin";
+            case "reportes" -> "file-earmark-bar-graph";
+            case "usuarios" -> "people";
+            default -> "grid";
+        };
+    }
 }

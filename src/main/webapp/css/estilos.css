@@ -179,3 +179,14 @@ textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--borde); bor
 .estado.SOL_ACEPTADA { background: var(--exito-fondo); color: var(--exito-texto); }
 .estado.INACTIVO { background: var(--peligro-fondo); color: var(--peligro-texto); }
 .acciones-reporte { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+.bi { margin-right: .2rem; }
+.barra { flex-wrap: nowrap; padding: 12px 20px; }
+.marca { font-size: 1.15rem; white-space: nowrap; }
+.barra nav { gap: 10px; flex-wrap: nowrap; }
+.barra nav a { font-size: .86rem; white-space: nowrap; }
+.pestana { padding: 10px 11px; font-size: .9rem; white-space: nowrap; }
+@media (max-width: 1100px) { .barra { flex-wrap: wrap; } .barra nav { flex-wrap: wrap; } }
+.barra nav .bi, .marca .bi, h2 .bi, .pestana .bi { color: var(--primario); }
+.grafico { margin-bottom: 1.5rem; }
+.grafico-lienzo { position: relative; height: 260px; }

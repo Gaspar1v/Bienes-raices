@@ -80,6 +80,12 @@ Las rutas `/app/*` se habilitan desde `Permisos`: cada `ModuloSistema` indica su
 
 `UsuarioService` crea usuarios internos, cambia roles y estado y restablece contraseñas; impide que el administrador se desactive o se quite el rol a sí mismo. `resumenAgentes` calcula para cada agente sus operaciones, ventas, alquileres y comisión total.
 
+## Interfaz
+
+- **Bootstrap Icons 1.13** (WebJar `org.webjars.npm:bootstrap-icons`): iconos del menú, las pestañas y los títulos.
+- **Chart.js 4.6** (WebJar `org.webjars.npm:chart.js`): gráfico de inmuebles por estado en el panel (`js/panel.js`), con los datos de `InmuebleService.contarPorEstado()`.
+- Ambas librerías se sirven desde la propia aplicación (`/webjars/...`), por lo que la política CSP `default-src 'self'` sigue sin permitir otros orígenes.
+
 ## Seguridad
 
 - Toda petición pasa por `CabecerasSeguridadFiltro` (CSP, `X-Frame-Options`, `nosniff`).

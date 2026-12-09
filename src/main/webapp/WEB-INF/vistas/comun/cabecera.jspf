@@ -7,11 +7,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><c:out value="${empty titulo ? 'Bienes Raíces S.A.C.' : titulo}"/></title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/webjars/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/estilos.css">
 </head>
 <body>
 <header class="barra">
-    <a class="marca" href="${pageContext.request.contextPath}/">Bienes Raíces <span>S.A.C.</span></a>
+    <a class="marca" href="${pageContext.request.contextPath}/"><i class="bi bi-buildings" aria-hidden="true"></i> Bienes Raíces <span>S.A.C.</span></a>
     <nav>
         <c:choose>
             <c:when test="${empty sessionScope.usuario}">
@@ -21,14 +22,14 @@
                 <a class="boton-borde" href="${pageContext.request.contextPath}/login">Ingreso personal</a>
             </c:when>
             <c:otherwise>
-                <a href="${pageContext.request.contextPath}/app/panel">Panel</a>
+                <a href="${pageContext.request.contextPath}/app/panel"><i class="bi bi-speedometer2" aria-hidden="true"></i> Panel</a>
                 <c:forEach var="m" items="${menu}">
-                    <a href="${pageContext.request.contextPath}${m.ruta}"><c:out value="${m.nombre}"/></a>
+                    <a href="${pageContext.request.contextPath}${m.ruta}"><i class="bi bi-${m.icono}" aria-hidden="true"></i> <c:out value="${m.nombre}"/></a>
                 </c:forEach>
                 <span class="usuario"><c:out value="${sessionScope.usuario.nombres}"/> · <c:out value="${sessionScope.usuario.rol.etiqueta}"/></span>
                 <form method="post" action="${pageContext.request.contextPath}/logout" class="en-linea">
                     <input type="hidden" name="_csrf" value="${csrf}">
-                    <button type="submit" class="boton-borde">Cerrar sesión</button>
+                    <button type="submit" class="boton-borde"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Cerrar sesión</button>
                 </form>
             </c:otherwise>
         </c:choose>

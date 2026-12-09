@@ -21,6 +21,8 @@
         <pdfbox.version>3.0.5</pdfbox.version>
         <hikaricp.version>6.3.0</hikaricp.version>
         <javamelody.version>2.9.0</javamelody.version>
+        <bootstrap-icons.version>1.13.1</bootstrap-icons.version>
+        <chartjs.version>4.6.1</chartjs.version>
         <commons-lang3.version>3.18.0</commons-lang3.version>
         <commons-validator.version>1.10.0</commons-validator.version>
         <commons-codec.version>1.18.0</commons-codec.version>
@@ -82,6 +84,16 @@
             <groupId>net.bull.javamelody</groupId>
             <artifactId>javamelody-core</artifactId>
             <version>${javamelody.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.webjars.npm</groupId>
+            <artifactId>bootstrap-icons</artifactId>
+            <version>${bootstrap-icons.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.webjars.npm</groupId>
+            <artifactId>chart.js</artifactId>
+            <version>${chartjs.version}</version>
         </dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>
