@@ -6,7 +6,7 @@
 
     <groupId>pe.bienesraices</groupId>
     <artifactId>inmobiliaria-bienes-raices</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0</version>
     <packaging>war</packaging>
 
     <name>Portal Web Inmobiliaria Bienes Raices S.A.C.</name>

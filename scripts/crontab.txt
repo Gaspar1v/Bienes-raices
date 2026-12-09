@@ -1,3 +1,9 @@
+SHELL=/bin/bash
+LOG_DIR=/var/log/bienes_raices
+BR_RESPALDOS=/var/backups/bienes_raices
+BR_RESPALDO_CNF=/etc/bienes_raices/respaldo.cnf
+BR_LOG_MONITOREO=/var/log/bienes_raices/monitoreo.log
+
 */5 * * * * /opt/bienes_raices/scripts/verificar_salud.sh
 30 2 * * * /opt/bienes_raices/scripts/respaldo_bd.sh
-0 3 * * 0 find /opt/bienes_raices/logs -name "*.gz" -mtime +90 -delete
+0 3 * * 0 /opt/bienes_raices/scripts/mantenimiento.sh > /dev/null

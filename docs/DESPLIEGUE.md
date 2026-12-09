@@ -37,7 +37,7 @@ Cambie las claves de ejemplo de `br_app` y `br_respaldo` antes de usar los scrip
 mvn clean package
 ```
 
-Genera `target/inmobiliaria.war` y `target/inmobiliaria-1.0.0-entrega.zip`. Si alguna prueba falla, Maven no genera el WAR.
+Genera `target/inmobiliaria.war` y `target/inmobiliaria-1.1.0-entrega.zip`. Si alguna prueba falla, Maven no genera el WAR.
 
 ## 4. Desplegar
 
@@ -63,3 +63,4 @@ Las pruebas de seguridad detectaron que el servidor informa su nombre y versión
 4. `/salud` responde 200.
 5. Cabecera `Server` oculta.
 6. Tareas de monitoreo y respaldo programadas (ver `MONITOREO.md` y `MANTENIMIENTO.md`).
+7. `/monitoring` (JavaMelody) solo accesible para el rol Administrador.
