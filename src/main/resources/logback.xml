@@ -39,12 +39,35 @@
         </encoder>
     </appender>
 
+    <appender name="JSON" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_DIR}/inmobiliaria.json</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_DIR}/inmobiliaria.%d{yyyy-MM-dd}.%i.json.gz</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>500MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder class="ch.qos.logback.classic.encoder.JsonEncoder">
+            <withSequenceNumber>false</withSequenceNumber>
+            <withNanoseconds>false</withNanoseconds>
+            <withContext>false</withContext>
+            <withArguments>false</withArguments>
+            <withMessage>false</withMessage>
+            <withFormattedMessage>true</withFormattedMessage>
+        </encoder>
+    </appender>
+
+    <appender name="ASYNC_JSON" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="JSON" />
+    </appender>
+
     <appender name="ASYNC_ARCHIVO" class="ch.qos.logback.classic.AsyncAppender">
         <appender-ref ref="ARCHIVO" />
     </appender>
 
     <logger name="AUDITORIA" level="INFO" additivity="false">
         <appender-ref ref="AUDITORIA_ARCHIVO" />
+        <appender-ref ref="ASYNC_JSON" />
         <appender-ref ref="CONSOLA" />
     </logger>
 
@@ -58,5 +81,6 @@
     <root level="INFO">
         <appender-ref ref="CONSOLA" />
         <appender-ref ref="ASYNC_ARCHIVO" />
+        <appender-ref ref="ASYNC_JSON" />
     </root>
 </configuration>
